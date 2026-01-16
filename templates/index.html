@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Inicio - Sistema Catequesis{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Sistema de Gestión de Catequesis</h1>
+
+<p>Bienvenido al sistema web para la gestión de catequizados con MongoDB.</p>
+
+<div class="list-group mt-4">
+  <a href="{{ url_for('nuevo_catequizado') }}" class="list-group-item list-group-item-action">
+    Registrar nuevo catequizado
+  </a>
+  <a href="{{ url_for('listar_catequizados') }}" class="list-group-item list-group-item-action">
+    Ver listado de catequizados
+  </a>
+  <a href="{{ url_for('reportes') }}" class="list-group-item list-group-item-action">
+    Ver reportes y consultas principales
+  </a>
+</div>
+{% endblock %}

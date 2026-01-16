@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Reportes{% endblock %}
+
+{% block content %}
+<h2>Reportes y consultas principales</h2>
+
+<form method="post" class="mt-3 mb-4">
+  <div class="mb-3">
+    <label class="form-label">Tipo de reporte</label>
+    <select name="tipo_reporte" class="form-select" onchange="onChangeReporte(this.value)">
+      <option value="">Seleccione...</option>
+      <option value="por_grupo" {% if tipo_reporte == 'por_grupo' %}selected{% endif %}>
+        Catequizados por grupo
+      </option>
+      <option value="pendientes_pago" {% if tipo_reporte == 'pendientes_pago' %}selected{% endif %}>
+        Catequizados con pago pendiente
+      </option>
+      <option value="conteo_por_grupo" {% if tipo_reporte == 'conteo_por_grupo' %}selected{% endif %}>
+        Conteo de catequizados por grupo
+      </option>
+    </select>
+  </div>
+
+  <div class="mb-3" id="grupo-input" style="display: none;">
+    <label class="form-label">Nombre del grupo</label>
+    <input type="text" name="grupo" class="form-control" placeholder="Ej: Grupo A">
+  </div>
+
+  <button type="submit" class="btn btn-primary">Generar reporte</button>
+</form>
+
+{% if resultado %}
+  {% if tipo_reporte in ['por_grupo', 'pendientes_pago'] %}
+    <h4>Resultado</h4>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Nombres</th>
+          <th>Apellidos</th>
+          <th>Grupo</th>
+          <th>Estado de pago</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in resultado %}
+        <tr>
+          <td>{{ c.nombres }}</td>
+          <td>{{ c.apellidos }}</td>
+          <td>{{ c.grupo }}</td>
+          <td>{{ c.estado_pago }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  {% elif tipo_reporte == 'conteo_por_grupo' %}
+    <h4>Conteo por grupo</h4>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Grupo</th>
+          <th>Total de catequizados</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in resultado %}
+        <tr>
+          <td>{{ r._id }}</td>
+          <td>{{ r.total }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endif %}
+
+<script>
+  function onChangeReporte(valor) {
+    const grupoDiv = document.getElementById("grupo-input");
+    if (valor === "por_grupo") {
+      grupoDiv.style.display = "block";
+    } else {
+      grupoDiv.style.display = "none";
+    }
+  }
+
+  // Para mostrar el campo grupo si ya estaba seleccionado
+  onChangeReporte("{{ tipo_reporte if tipo_reporte else '' }}");
+</script>
+{% endblock %}
